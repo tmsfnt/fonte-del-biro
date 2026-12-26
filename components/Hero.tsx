@@ -244,12 +244,14 @@ export default function Hero(): JSX.Element {
           </div>
         )}
 
-        {/* Logo fade-in — in basso, sotto l'animazione del vino */}
+        {/* Scritta fade-in — subito SOTTO il cerchio del logo.
+            Il logo è dentro i frame (1440x810, cerchio che finisce a y≈622) disegnati in "cover":
+            il suo bordo inferiore sta a 50vh + 217px * max(100vw/1440, 100vh/810). */}
         <motion.div
-          style={{ opacity: logoOpacity, y: logoY }}
-          className="pointer-events-none absolute bottom-24 left-0 right-0 z-20 flex flex-col items-center gap-2 px-6 text-center md:bottom-32"
+          style={{ opacity: logoOpacity, y: logoY, top: "calc(50vh + max(15.07vw, 26.79vh) + 0.75rem)" }}
+          className="pointer-events-none absolute left-0 right-0 z-20 flex flex-col items-center gap-2 px-6 text-center"
         >
-          <p className="font-display text-4xl font-semibold leading-none tracking-tight text-ink sm:text-5xl md:text-6xl lg:text-7xl">
+          <p className="font-display text-4xl font-semibold leading-none tracking-tight text-ink sm:text-5xl lg:text-6xl">
             Fonte del Biro
           </p>
           <p className="text-xs uppercase tracking-[0.35em] text-ink/60 md:text-sm">{t("hero.since")}</p>

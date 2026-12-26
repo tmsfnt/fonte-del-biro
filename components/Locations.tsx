@@ -50,8 +50,8 @@ const LOCATION: Location = {
   stats: [
     { label: "estate.stat.hectares", value: "16" },
     { label: "estate.stat.vineyard", value: "5" },
-    { label: "estate.stat.olives", value: "400" },
-    { label: "estate.stat.wines", value: "5" },
+    { label: "estate.stat.olives", value: "5" },
+    { label: "estate.stat.wines", value: "6" },
   ],
 };
 

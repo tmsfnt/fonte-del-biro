@@ -20,6 +20,7 @@ type Product = {
   gradient: string;
   image?: string; // se presente, sovrascrive il gradient
   group?: string; // sottosezione (es. Rossi / Ros\u00e9 / Spumante)
+  variants?: { size: string; price: number }[]; // formati con prezzo proprio (es. olio)
 };
 
 type Category = {
@@ -38,7 +39,7 @@ const CATEGORIES: Category[] = [
     label: "Vini",
     icon: <Wine size={16} />,
     title: "Vini",
-    blurb: "Cinque etichette dalla collina della fonte: tre rossi, un ros\u00e9 e uno spumante metodo classico.",
+    blurb: "Sei etichette dalla collina della fonte: tre rossi, un ros\u00e9 e due spumanti, metodo classico e metodo ancestrale.",
     groups: ["Rossi", "Ros\u00e9", "Spumante"],
     products: [
       {
@@ -47,7 +48,7 @@ const CATEGORIES: Category[] = [
         group: "Rossi",
         year: "2022",
         size: "75 cl",
-        price: 11,
+        price: 13,
         description: "Un taglio di tre uve del podere.\n60% Sangiovese \u00b7 20% Merlot \u00b7 20% Syrah.",
         notes: ["13,5% vol.", "75 cl", "IGT Toscana", "Sangiovese \u00b7 Merlot \u00b7 Syrah"],
         gradient: "linear-gradient(135deg, #9A2F40 0%, #6F1725 55%, #3A0B13 100%)",
@@ -58,7 +59,7 @@ const CATEGORIES: Category[] = [
         group: "Rossi",
         year: "2023",
         size: "75 cl",
-        price: 13,
+        price: 15,
         description: "100% Merlot, affinato in barrique.",
         notes: ["13,5% vol.", "75 cl", "IGT Toscana", "Merlot"],
         gradient: "linear-gradient(135deg, #40507E 0%, #2A3350 55%, #141A2C 100%)",
@@ -70,7 +71,7 @@ const CATEGORIES: Category[] = [
         group: "Rossi",
         year: "2023",
         size: "75 cl",
-        price: 16,
+        price: 18,
         description: "100% Syrah, affinato in barrique.",
         notes: ["13,5% vol.", "75 cl", "IGT Toscana", "Syrah"],
         gradient: "linear-gradient(135deg, #B24D5E 0%, #7D1F30 60%, #4A0F19 100%)",
@@ -82,7 +83,7 @@ const CATEGORIES: Category[] = [
         group: "Ros\u00e9",
         year: "2024",
         size: "75 cl",
-        price: 10,
+        price: 11,
         description: "Ros\u00e9 fresco e sapido.",
         notes: ["12,5% vol.", "75 cl", "Rosato"],
         gradient: "linear-gradient(135deg, #F3C7C9 0%, #E08A93 55%, #B85A6A 100%)",
@@ -93,11 +94,22 @@ const CATEGORIES: Category[] = [
         group: "Spumante",
         year: "2023",
         size: "75 cl",
-        price: 20,
+        price: 22,
         description: "Spumante metodo classico.",
         notes: ["12,5% vol.", "75 cl", "Metodo classico"],
         gradient: "linear-gradient(135deg, #F8F4EC 0%, #E6DCCB 50%, #C9B38E 100%)",
         image: "/images/roibo.png",
+      },
+      {
+        id: "avitas",
+        name: "Avitas",
+        group: "Spumante",
+        year: "2024",
+        size: "75 cl",
+        price: 17,
+        description: "Spumante metodo ancestrale.",
+        notes: ["11,5% vol.", "75 cl", "Metodo ancestrale"],
+        gradient: "linear-gradient(135deg, #F6EBCF 0%, #E3C98A 50%, #B8904A 100%)",
       },
     ],
   },
@@ -106,26 +118,36 @@ const CATEGORIES: Category[] = [
     label: "Olio & Bottega",
     icon: <Droplets size={16} />,
     title: "Olio & Bottega",
-    blurb: "L\u2019olio delle nostre 400 piante, in due versioni: il blend multicultivar e il monocultivar Leccio del Corno.",
+    blurb: "L\u2019olio dei nostri 5 ettari di oliveto, in due versioni: il blend multicultivar e il monocultivar Leccio del Corno.",
     products: [
       {
         id: "olio-multicultivar",
         name: "Olio Extravergine Multicultivar",
         year: "Raccolta 2025",
-        size: "50 cl",
-        price: 10,
+        size: "25 cl \u00b7 50 cl \u00b7 1 L",
+        price: 8,
+        variants: [
+          { size: "25 cl", price: 8 },
+          { size: "50 cl", price: 15 },
+          { size: "1 L", price: 26 },
+        ],
         description: "Un blend delle cultivar della tenuta.\nSpremitura a freddo, filtrato.",
-        notes: ["Multicultivar", "Spremuto a freddo", "Filtrato", "50 cl"],
+        notes: ["Multicultivar", "Spremuto a freddo", "Filtrato"],
         gradient: "linear-gradient(135deg, #C9D66A 0%, #7E9A2E 55%, #3F5614 100%)",
       },
       {
         id: "olio-leccio-del-corno",
         name: "Olio Extravergine Leccio del Corno",
         year: "Raccolta 2025",
-        size: "50 cl",
-        price: 13,
+        size: "25 cl \u00b7 50 cl \u00b7 1 L",
+        price: 12,
+        variants: [
+          { size: "25 cl", price: 12 },
+          { size: "50 cl", price: 20 },
+          { size: "1 L", price: 35 },
+        ],
         description: "Monocultivar Leccio del Corno.\nSpremitura a freddo, filtrato.",
-        notes: ["Monocultivar", "Spremuto a freddo", "Filtrato", "50 cl"],
+        notes: ["Monocultivar", "Spremuto a freddo", "Filtrato"],
         gradient: "linear-gradient(135deg, #A8B860 0%, #5E7A22 55%, #2C3D10 100%)",
       },
     ],
@@ -138,6 +160,7 @@ const EN_DESCRIPTIONS: Record<string, string> = {
   birosso: "100% Syrah, aged in barrique.",
   "rosa-della-fonte": "A fresh, savoury ros\u00e9.",
   roibo: "Classic-method sparkling wine.",
+  avitas: "Ancestral-method sparkling wine.",
   "olio-multicultivar": "A blend of the estate cultivars.\nCold-pressed, filtered.",
   "olio-leccio-del-corno": "Single-cultivar Leccio del Corno.\nCold-pressed, filtered.",
 };
@@ -198,7 +221,7 @@ function Sidebar({ active, onSelect }: { active: string; onSelect: (id: string) 
 /* ------------------------------------------------------------------ */
 
 function ProductCard({ p, onOpen }: { p: Product; onOpen: (p: Product) => void }): JSX.Element {
-  const { lang } = useLang();
+  const { lang, t } = useLang();
   const desc = lang === "en" ? EN_DESCRIPTIONS[p.id] ?? p.description : p.description;
   const [liked, setLiked] = useState(false);
   return (
@@ -253,7 +276,9 @@ function ProductCard({ p, onOpen }: { p: Product; onOpen: (p: Product) => void }
         <h4 className="font-display text-lg font-semibold leading-tight text-white">{p.name}</h4>
         <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-white/60">{desc}</p>
         <div className="mt-3 flex items-center justify-between">
-          <span className="text-sm font-semibold text-white">€ {p.price}</span>
+          <span className="text-sm font-semibold text-white">
+            {p.variants && <span className="font-normal text-white/60">{t("shop.from")} </span>}€ {p.price}
+          </span>
           <span className="text-[10px] uppercase tracking-[0.16em] text-white/50">{p.size}</span>
         </div>
       </div>
@@ -267,6 +292,13 @@ function ProductCard({ p, onOpen }: { p: Product; onOpen: (p: Product) => void }
 
 function ProductModal({ product, onClose }: { product: Product | null; onClose: () => void }): JSX.Element {
   const { lang, t } = useLang();
+  const [variantIdx, setVariantIdx] = useState(0);
+  useEffect(() => {
+    // formato pre-selezionato: 50 cl se esiste, altrimenti il primo
+    const i = product?.variants?.findIndex((v) => v.size === "50 cl") ?? -1;
+    setVariantIdx(i >= 0 ? i : 0);
+  }, [product]);
+  const variant = product?.variants?.[variantIdx];
   useEffect(() => {
     if (!product) return;
     const onKey = (e: KeyboardEvent): void => {
@@ -316,7 +348,7 @@ function ProductModal({ product, onClose }: { product: Product | null; onClose: 
             </div>
             <div className="flex flex-col p-7 md:p-10">
               <p className="text-[11px] font-medium uppercase tracking-[0.26em] text-granata">
-                {product.year ?? "Bottega"} · {product.size}
+                {product.year ?? "Bottega"} · {variant?.size ?? product.size}
               </p>
               <h3 className="mt-2 font-display text-3xl font-semibold leading-tight text-ink md:text-4xl">{product.name}</h3>
               <p className="mt-4 whitespace-pre-line font-display text-lg font-medium leading-relaxed text-ink/80">
@@ -331,13 +363,35 @@ function ProductModal({ product, onClose }: { product: Product | null; onClose: 
                   ))}
                 </ul>
               )}
+              {product.variants && (
+                <div className="mt-6">
+                  <p className="text-[10px] uppercase tracking-[0.2em] text-ink/50">{t("shop.size")}</p>
+                  <div className="mt-2 flex flex-wrap gap-2">
+                    {product.variants.map((v, i) => (
+                      <button
+                        key={v.size}
+                        type="button"
+                        onClick={() => setVariantIdx(i)}
+                        className={[
+                          "rounded-full border px-4 py-2 text-sm transition",
+                          i === variantIdx
+                            ? "border-granata bg-granata text-white"
+                            : "border-ink/15 bg-white/70 text-ink/75 hover:border-granata/50",
+                        ].join(" ")}
+                      >
+                        {v.size} · € {v.price}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              )}
               <div className="mt-auto flex items-center justify-between pt-8">
                 <div>
                   <p className="text-[10px] uppercase tracking-[0.2em] text-ink/50">{t("shop.price")}</p>
-                  <p className="font-display text-3xl font-semibold text-ink">€ {product.price}</p>
+                  <p className="font-display text-3xl font-semibold text-ink">€ {variant?.price ?? product.price}</p>
                 </div>
                 <a
-                  href={`https://wa.me/393386679322?text=${encodeURIComponent(`${t("shop.order.msg")} ${product.name}.`)}`}
+                  href={`https://wa.me/393386679322?text=${encodeURIComponent(`${t("shop.order.msg")} ${product.name}${variant ? ` (${variant.size})` : ""}.`)}`}
                   target="_blank"
                   rel="noreferrer"
                   className="inline-flex items-center gap-2 rounded-full bg-granata px-6 py-3 text-sm font-medium text-white shadow-[0_12px_30px_-10px_rgba(111,23,37,0.8)] transition hover:bg-granata-deep"
